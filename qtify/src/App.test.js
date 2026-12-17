@@ -53,26 +53,28 @@ test("renders a card per album in each section", async () => {
   expect(screen.getAllByText(/Follows$/)).toHaveLength(5);
 });
 
-test("Collapse swaps the grid for a carousel and back", async () => {
+test("albums start as a carousel; Show All expands to a grid and Collapse goes back", async () => {
   fetchTopAlbums.mockResolvedValue([album(1), album(2), album(3)]);
   fetchNewAlbums.mockResolvedValue([album(4)]);
   render(<App />);
   await screen.findByText("Album 3");
 
   const top = within(screen.getByText("Top Albums").closest("section"));
-  const topToggle = top.getByRole("button", { name: "Collapse" });
-  fireEvent.click(topToggle);
-
-  expect(topToggle).toHaveTextContent("Show All");
+  const toggle = top.getByRole("button", { name: "Show All" });
   const carousel = top.getByTestId("carousel");
   expect(within(carousel).getAllByText(/^Album \d$/)).toHaveLength(3);
   // at the start: only the right arrow shows
   expect(within(carousel).queryByRole("button", { name: "Previous" })).toBeNull();
   expect(within(carousel).getByRole("button", { name: "Next" })).toBeInTheDocument();
 
-  fireEvent.click(topToggle);
-  expect(topToggle).toHaveTextContent("Collapse");
+  fireEvent.click(toggle);
+  expect(toggle).toHaveTextContent("Collapse");
   expect(top.queryByTestId("carousel")).toBeNull();
+  expect(top.getAllByText(/^Album \d$/)).toHaveLength(3);
+
+  fireEvent.click(toggle);
+  expect(toggle).toHaveTextContent("Show All");
+  expect(top.getByTestId("carousel")).toBeInTheDocument();
 });
 
 test("Songs section: genre tabs filter the carousel, Likes chip, no toggle", async () => {

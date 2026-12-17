@@ -12,7 +12,7 @@ import styles from "./Section.module.css";
  */
 function Section({ title, fetchData, type = "album", fetchFilters }) {
   const [data, setData] = useState([]);
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
   const [filters, setFilters] = useState([{ key: "all", label: "All" }]);
   const [selectedFilter, setSelectedFilter] = useState(0);
 
