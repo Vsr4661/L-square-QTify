@@ -1,0 +1,172 @@
+.page {
+  padding: 24px 32px 40px;
+  color: var(--color-white);
+}
+
+.back {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--color-white);
+  background: none;
+  color: var(--color-white);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.message {
+  margin-top: 32px;
+  opacity: 0.8;
+}
+
+.hero {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  margin: 24px 0 32px;
+}
+
+.cover {
+  width: 288px;
+  height: 330px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.details {
+  max-width: 640px;
+}
+
+.title {
+  margin: 0 0 16px;
+  font-size: 40px;
+  font-weight: 600;
+}
+
+.description {
+  margin: 0 0 12px;
+  font-size: 18px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.stats {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+}
+
+.shuffle,
+.library {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.shuffle {
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.library {
+  border: 1px solid var(--color-primary);
+  background: none;
+  color: var(--color-primary);
+}
+
+.paginationRow {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.pagination :global(.MuiPaginationItem-root) {
+  color: var(--color-white);
+  font-family: "Poppins", sans-serif;
+}
+
+.pagination :global(.MuiPaginationItem-root.Mui-selected) {
+  background: var(--color-primary);
+  color: var(--color-black);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  padding: 12px 0;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.table td {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+
+.table tbody tr {
+  cursor: pointer;
+}
+
+.table tbody tr:hover,
+.table tbody tr:focus-visible {
+  background: rgba(255, 255, 255, 0.06);
+  outline: none;
+}
+
+.playing td {
+  color: var(--color-primary);
+}
+
+.songCell {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.songImage {
+  width: 64px;
+  height: 64px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.artist {
+  width: 40%;
+}
+
+.duration {
+  text-align: right !important;
+  width: 120px;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cover {
+    width: 200px;
+    height: 230px;
+  }
+  .artist {
+    display: none;
+  }
+}

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import App from "./App";
-import { fetchGenres, fetchNewAlbums, fetchSongs, fetchTopAlbums } from "./api/api";
+import { fetchFaqs, fetchGenres, fetchNewAlbums, fetchSongs, fetchTopAlbums } from "./api/api";
 
 jest.mock("./api/api");
 jest.mock("swiper/css", () => ({}), { virtual: true });
@@ -21,6 +21,7 @@ jest.mock(
 beforeEach(() => {
   fetchSongs.mockResolvedValue([]);
   fetchGenres.mockResolvedValue([]);
+  fetchFaqs.mockResolvedValue([]);
 });
 
 const song = (id, genre) => ({
@@ -102,4 +103,34 @@ test("Songs section: genre tabs filter the carousel, Likes chip, no toggle", asy
 
   fireEvent.click(s.getByRole("tab", { name: "Jazz" }));
   expect(s.getAllByText(/^Song \d$/).map((e) => e.textContent)).toEqual(["Song 2"]);
+});
+
+test("FAQs render as accordions", async () => {
+  fetchTopAlbums.mockResolvedValue([]);
+  fetchNewAlbums.mockResolvedValue([]);
+  fetchFaqs.mockResolvedValue([{ question: "Is QTify free to use?", answer: "Yes!" }]);
+  render(<App />);
+  expect(await screen.findByText("Is QTify free to use?")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "FAQs" })).toBeInTheDocument();
+});
+
+test("Give Feedback opens a modal with the form", async () => {
+  fetchTopAlbums.mockResolvedValue([]);
+  fetchNewAlbums.mockResolvedValue([]);
+  render(<App />);
+  fireEvent.click(screen.getByRole("button", { name: "Give Feedback" }));
+  const dialog = await screen.findByRole("presentation");
+  expect(within(dialog).getByPlaceholderText("Full name")).toBeInTheDocument();
+  expect(within(dialog).getByRole("button", { name: "Submit Feedback" })).toBeInTheDocument();
+});
+
+test("search shows matching albums in a dropdown", async () => {
+  fetchTopAlbums.mockResolvedValue([{ ...album(1), title: "Diligent Blind" }, album(2)]);
+  fetchNewAlbums.mockResolvedValue([]);
+  render(<App />);
+  await screen.findAllByText("Diligent Blind");
+  fireEvent.change(screen.getByPlaceholderText(/search/i), { target: { value: "dilig" } });
+  const list = screen.getByRole("listbox");
+  expect(within(list).getAllByRole("option")).toHaveLength(1);
+  expect(within(list).getByText("Diligent Blind")).toBeInTheDocument();
 });

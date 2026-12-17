@@ -1,8 +1,12 @@
 import React from "react";
 import styles from "./Button.module.css";
 
-function Button({ children }) {
-  return <button className={styles.button}>{children}</button>;
+function Button({ children, onClick, type = "button" }) {
+  return (
+    <button type={type} className={styles.button} onClick={onClick}>
+      {children}
+    </button>
+  );
 }
 
 export default Button;

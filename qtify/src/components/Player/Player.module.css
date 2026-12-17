@@ -1,0 +1,124 @@
+.player {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  height: 100px;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(240px, 2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  background: var(--color-black);
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.5);
+  color: var(--color-white);
+}
+
+.nowPlaying {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cover {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.meta {
+  min-width: 0;
+}
+
+.songName,
+.albumName {
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.songName {
+  font-size: 16px;
+}
+
+.albumName {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.playButton {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-white);
+  color: var(--color-black);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.playButton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.timeline {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.progress {
+  flex: 1;
+  height: 6px;
+  appearance: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    var(--color-primary) var(--progress),
+    var(--color-white) var(--progress)
+  );
+}
+
+.progress::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.progress::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+@media (max-width: 700px) {
+  .player {
+    grid-template-columns: 1fr 2fr;
+    padding: 0 16px;
+  }
+  .spacer {
+    display: none;
+  }
+}

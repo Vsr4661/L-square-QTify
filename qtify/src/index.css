@@ -13,4 +13,5 @@ body {
   background-color: var(--color-black);
   font-family: "Poppins", sans-serif;
   -webkit-font-smoothing: antialiased;
+  padding-bottom: 100px; /* room for the fixed song player */
 }
