@@ -1,0 +1,12 @@
+.button {
+  background: var(--color-black);
+  color: var(--color-primary);
+  border: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  white-space: nowrap;
+}

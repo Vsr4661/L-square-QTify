@@ -1,0 +1,59 @@
+.wrapper {
+  width: 159px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card {
+  width: 159px;
+  height: 205px;
+  border-radius: 10px;
+  background-color: var(--color-white);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* image : bottom section is 170 : 35, as in the design */
+.image {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+}
+
+.banner {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+}
+
+.chip:global(.MuiChip-root) {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  height: 23px;
+  border-radius: 10px;
+}
+
+.chip :global(.MuiChip-label) {
+  padding: 4px 8px;
+}
+
+.titleWrapper {
+  width: 100%;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-white);
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

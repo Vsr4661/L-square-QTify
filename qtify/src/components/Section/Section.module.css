@@ -1,0 +1,69 @@
+.section {
+  padding: 16px 32px 32px;
+  border-bottom: 1px solid var(--color-primary);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-white);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 159px);
+  justify-content: space-between;
+  column-gap: 40px;
+  row-gap: 24px;
+}
+
+/* Genre tabs, styled to match the Figma design */
+.tabs:global(.MuiTabs-root) {
+  min-height: 34px;
+  margin-bottom: 24px;
+}
+
+.tabs :global(.MuiTabs-flexContainer) {
+  gap: 28px;
+}
+
+.tab:global(.MuiTab-root) {
+  min-width: 68px;
+  min-height: 34px;
+  padding: 0 0 6px;
+  color: var(--color-white);
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: none;
+  opacity: 1;
+}
+
+.tab:global(.MuiTab-root.Mui-selected) {
+  color: var(--color-white);
+}
+
+.indicator:global(.MuiTabs-indicator) {
+  height: 4px;
+  border-radius: 10px;
+  background-color: var(--color-primary);
+}

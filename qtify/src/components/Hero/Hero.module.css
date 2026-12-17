@@ -1,0 +1,16 @@
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  padding: 24px 32px;
+  color: var(--color-white);
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 4px 0;
+  font-size: 32px;
+  font-weight: 600;
+}
+

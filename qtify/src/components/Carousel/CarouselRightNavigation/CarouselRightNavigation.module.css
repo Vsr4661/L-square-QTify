@@ -1,0 +1,12 @@
+.rightNavigation {
+  position: absolute;
+  top: 69px;
+  right: 0;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}

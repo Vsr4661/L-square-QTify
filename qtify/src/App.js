@@ -1,24 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import Navbar from "./components/Navbar/Navbar";
+import Hero from "./components/Hero/Hero";
+import Section from "./components/Section/Section";
+import { fetchGenres, fetchNewAlbums, fetchSongs, fetchTopAlbums } from "./api/api";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Navbar />
+      <Hero />
+      <main>
+        <Section title="Top Albums" fetchData={fetchTopAlbums} />
+        <Section title="New Albums" fetchData={fetchNewAlbums} />
+        <Section
+          title="Songs"
+          type="song"
+          fetchData={fetchSongs}
+          fetchFilters={fetchGenres}
+        />
+      </main>
+    </>
   );
 }
 

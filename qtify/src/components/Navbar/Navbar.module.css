@@ -1,0 +1,13 @@
+.navbar {
+  background: var(--color-primary);
+  height: 74px;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.navbar a {
+  text-decoration: none;
+}
