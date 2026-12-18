@@ -6,6 +6,18 @@ QTify is a music-browsing web app built with React. You can browse top and new a
 
 Built for Crio.Do's *Build QTify* project, from the Figma design Crio provided.
 
+![QTify home page with the hero banner, Top Albums carousel and music player](screenshots/home.jpg)
+
+## Screenshots
+
+| Songs by genre | Album search |
+| --- | --- |
+| ![Songs section filtered to Rock, with a song playing in the bottom player](screenshots/songs.jpg) | ![Search dropdown listing matching albums with covers, artists and follows](screenshots/search.jpg) |
+| **Album page** | **Feedback form** |
+| ![Album page with cover, details, Shuffle and Add to library buttons, and a paginated track list](screenshots/album.jpg) | ![Feedback form pop-up over a dark backdrop](screenshots/feedback.jpg) |
+| **FAQs** | |
+| ![FAQ accordions with the first answer open](screenshots/faq.jpg) | |
+
 ## Features
 
 - **Navbar** with the QTify logo, an album search bar and a "Give Feedback" button.
